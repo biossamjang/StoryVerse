@@ -1,0 +1,1 @@
+var e=`/StoryVerse/assets/shared-phone-D6dUr3A4.webp`;export{e as t};
