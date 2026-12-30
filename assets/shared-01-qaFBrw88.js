@@ -1,1 +1,0 @@
-var e=`/StoryVerse/assets/shared-01-CwDdxTOg.webp`;export{e as t};
