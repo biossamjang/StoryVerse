@@ -5,13 +5,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>페이지를 찾을 수 없습니다 - StoryVerse</title>
+    <script>
+      // Pages의 404는 앱이 로드되지 않아 저장된 테마만 읽는다.
+      try {
+        const settings = JSON.parse(localStorage.getItem('storyverse:settings'))
+        if (settings?.v === 1 && ['light', 'dark'].includes(settings.theme)) {
+          document.documentElement.style.colorScheme = settings.theme
+        }
+      } catch { /* 기기 설정 유지 */ }
+    </script>
     <style>
-      :root { color-scheme: light dark }
-      body { font: 17px/1.6 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px }
+      :root { color-scheme:light dark }
+      body { margin:0; display:grid; min-height:100dvh; place-items:center; text-align:center;
+        font:16px/1.6 system-ui,sans-serif; background:light-dark(#f8f6f1,#10151e);
+        color:light-dark(#192239,#f8f6f1); word-break:keep-all }
+      main { padding:24px }
+      strong { font:bold 30px Georgia,serif; letter-spacing:-1.5px }
+      span,b { color:light-dark(#93482a,#ffc595) }
+      b { display:block; margin-top:40px }
+      h1 { font-size:30px; line-height:1.2; margin:16px 0 }
+      p { color:light-dark(#526070,#afbbca) }
+      a { display:inline-block; margin-top:16px; padding:13px 19px; background:#ffcf9f;
+        border-radius:10px; color:#221e27; font-weight:650; text-decoration:none }
     </style>
   </head>
   <body>
-    <h1>페이지를 찾을 수 없습니다</h1>
-    <p><a href="/StoryVerse/">처음으로</a></p>
+    <main>
+      <strong>Story<span>Verse</span></strong>
+      <b>404</b>
+      <h1>페이지를 찾을 수 없습니다</h1>
+      <p>주소가 잘못되었거나 공개가 종료된 페이지입니다.</p>
+      <a href="/StoryVerse/">처음으로</a>
+    </main>
   </body>
 </html>
