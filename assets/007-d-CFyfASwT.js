@@ -1,1 +1,0 @@
-var e=`/StoryVerse/assets/007-d-mg8489l6.webp`;export{e as t};
